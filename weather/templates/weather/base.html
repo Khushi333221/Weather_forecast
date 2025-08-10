@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="{% static 'weather/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Weather Forecast Dashboard</h1>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <small>Powered by OpenWeatherMap</small>
+  </footer>
+</body>
+</html>

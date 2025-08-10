@@ -1,0 +1,64 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#2b7cff;
+  --muted:#6b7280;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+}
+
+.site-header{
+  background:var(--accent);
+  color:white;
+  padding:1rem;
+  text-align:center;
+}
+
+.container{max-width:980px;margin:1.25rem auto;padding:0 1rem;}
+
+.search-box{display:flex; justify-content:center; margin-bottom:1rem;}
+.search-box form{display:flex; gap:0.5rem; width:100%; max-width:720px;}
+.search-box input[type="text"]{
+  flex:1;padding:0.6rem 0.8rem;border-radius:8px;border:1px solid #e5e7eb;font-size:1rem;
+}
+.search-box button{
+  background:var(--accent); color:white;border:none;padding:0 1rem;border-radius:8px;cursor:pointer;
+}
+
+.card{
+  background:var(--card); border-radius:12px; padding:1rem; box-shadow:0 6px 18px rgba(15,23,42,0.06);
+  margin-bottom:1rem;
+}
+.current-weather .current-header{display:flex; justify-content:space-between; align-items:center;}
+.current-weather .temp{font-size:2.25rem; font-weight:700;}
+.current-body{display:flex;align-items:center;gap:1rem;margin-top:0.5rem;}
+.weather-icon{width:96px;height:96px;}
+.details{font-size:0.95rem;color:var(--muted);}
+
+.forecast{margin-top:0.75rem;}
+.forecast-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:0.75rem;}
+.forecast-card{background:linear-gradient(180deg, rgba(255,255,255,1), rgba(249,250,252,1)); padding:0.75rem;border-radius:8px;text-align:center;}
+.f-icon{width:64px;height:64px;}
+.f-date{font-weight:600;margin-bottom:0.25rem;}
+.f-temp{font-weight:700;margin-top:0.25rem;}
+.error{background:#ffe4e6;color:#831843;padding:0.75rem;border-radius:8px;margin-bottom:1rem;}
+
+.site-footer{padding:1rem;text-align:center;color:var(--muted);font-size:0.9rem;}
+
+/* Responsive */
+@media (max-width:800px){
+  .forecast-grid{grid-template-columns:repeat(2,1fr);}
+  .current-body{flex-direction:column; align-items:flex-start;}
+}
+@media (max-width:480px){
+  .forecast-grid{grid-template-columns:repeat(1,1fr);}
+  .temp{font-size:1.5rem;}
+  .weather-icon{width:72px;height:72px;}
+}

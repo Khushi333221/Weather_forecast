@@ -1,0 +1,48 @@
+{% extends "weather/base.html" %}
+{% load static %}
+{% block content %}
+<div class="search-box">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="text" name="city" placeholder="Enter city (e.g., London)" value="{{ city }}" required>
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+{% if context.error %}
+  <div class="error">{{ context.error }}</div>
+{% endif %}
+
+{% if context.current %}
+<section class="current-weather card">
+  <div class="current-header">
+    <h2>{{ context.current.city }}</h2>
+    <div class="temp">{{ context.current.temperature }}°C</div>
+  </div>
+  <div class="current-body">
+    <img src="https://openweathermap.org/img/wn/{{ context.current.icon }}@2x.png"
+         alt="{{ context.current.description }}" class="weather-icon">
+    <div class="details">
+      <div class="cond">{{ context.current.description }}</div>
+      <div>Humidity: {{ context.current.humidity }}%</div>
+    </div>
+  </div>
+</section>
+
+<section class="forecast">
+  <h3>5-Day Forecast</h3>
+  <div class="forecast-grid">
+    {% for day in context.forecast %}
+    <div class="forecast-card">
+      <div class="f-date">{{ day.date }}</div>
+      <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png" alt="{{ day.description }}" class="f-icon">
+      <div class="f-temp">{{ day.temperature }}°C</div>
+      <div class="f-cond">{{ day.description }}</div>
+    </div>
+    {% empty %}
+    <p>No forecast data available.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
